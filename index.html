@@ -28,32 +28,6 @@
 	
 	<script>((s,k,r)=>{let a=new Set,l=new Set,f=!1;function F(){f=!1;let e=[...l];l.clear();for(let n of e)n()}function w(e){l.add(e),!f&&(f=!0,requestAnimationFrame(F))}function D(){for(;a.size;){let e=a.values().next().value;a.delete(e),e()}}let M="scheduler"in s&&"postTask"in scheduler?e=>{scheduler.postTask(e,{priority:"background"})}:e=>setTimeout(e,1),P=new Promise(e=>{s.addEventListener("load",()=>{e()})}).then(()=>{P=void 0}),B="scheduling"in navigator&&typeof navigator.scheduling?.isInputPending=="function"?navigator.scheduling.isInputPending.bind(navigator.scheduling):()=>!1;async function U(e,n){a.add(e);let t;if(n&&r.readyState!=="complete"&&await P,!a.has(e))return;if(r.hidden){a.delete(e),e();return}let i=()=>{M(()=>{a.delete(e)&&e()})};w(()=>{B()?w(i):i()})}function c(e,n=!1){if(r.hidden){e();return}U(e,n)}let p,g;async function A(){return new Promise(e=>{let n=()=>{a.delete(e),e()};g=n,setTimeout(n,150),a.add(e)})}function j(e){e.button===0&&(p=A())}function v(){p=void 0,g?.(),g=void 0}r.addEventListener("mousedown",j,!0),r.addEventListener("click",v,!0),r.addEventListener("visibilitychange",()=>{r.hidden&&(D(),v())},!0),r.addEventListener("pagehide",()=>{v(),D()},!0);let S=r.addEventListener,T=r.removeEventListener,C=["click","auxclick","mousedown","keyup","submit"];function I(e,n){let t=[],i=[],o;for(o in e){if(typeof e[o]=="function")continue;let u=n[o];u===void 0?i.push(o):e[o]!==u&&t.push(o)}(t.length||i.length)&&console.log(`Different: ${t.join(", ")}`,`Missing: ${i.join(", ")}`)}let m=new WeakMap;function W(e){let n=m.get(e);if(n)return n;let t=async function(o){let u;o.type==="mousedown"&&o.button===0&&await p,c(()=>{typeof e=="function"?e.call(this,o):e.handleEvent(o)})};return m.set(e,t),t}r.addEventListener=function(e,n,t){if(n&&C.includes(e)){S.call(this,e,W(n),t);return}S.call(this,e,n,t)},r.removeEventListener=function(e,n,t){T.call(this,e,n,t);let i=n&&m.get(n);i&&T.call(this,e,i,t)};function _(e){return function(...t){return c(()=>{e.apply(this,t)},!0),!0}}function G(e){if(e.__f)return;let n=e.push;Object.defineProperty(e,"push",{enumerable:!0,get(){return n},set(t){t!==n&&(n=t?_(t):void 0)}}),Object.defineProperty(e,"__f",{enumerable:!1,value:!0})}function V(){let e=s.dataLayer;e&&(G(e),Object.defineProperty(s,"dataLayer",{enumerable:!0,get(){return e},set(n){n!==e&&(e=n,e&&G(e))}}))}let y=new MutationObserver(()=>{if(r.readyState==="complete"&&!("dataLayer"in s)){y.disconnect();return}"dataLayer"in s&&(y.disconnect(),V())});y.observe(r.documentElement,{childList:!0,subtree:!0});function L(e,n){let t=e.__proto__[n]??e[n],i,o=0;function u(d){let E=o++;function x(...O){(i===void 0||E>=i)&&t.apply(this,O),d&&c(()=>{let b=i;i=b===void 0?E:Math.max(b,E);try{d.apply(this,O)}finally{i=b}})}return x}let h=u();Object.defineProperty(e,n,{enumerable:!0,get(){return h},set(d){d!==h&&(h=d?u(d):void 0)}})}L(k,"pushState"),L(k,"replaceState"),L(HTMLFormElement.prototype,"submit")})(window,window.history,document);
 </script>
-<script>
-$(document).ready(function(){
-  // Add smooth scrolling to all links
-  $("a").on('click', function(event) {
-
-    // Make sure this.hash has a value before overriding default behavior
-    if (this.hash !== "") {
-      // Prevent default anchor click behavior
-      event.preventDefault();
-
-      // Store hash
-      var hash = this.hash;
-
-      // Using jQuery's animate() method to add smooth page scroll
-      // The optional number (800) specifies the number of milliseconds it takes to scroll to the specified area
-      $('html, body').animate({
-        scrollTop: $(hash).offset().top
-      }, 800, function(){
-
-        // Add hash (#) to URL when done scrolling (default click behavior)
-        window.location.hash = hash;
-      });
-    } // End if
-  });
-});
-</script> 
 	<!-- Start of headStart -->
     
     <!-- End of headStart -->
